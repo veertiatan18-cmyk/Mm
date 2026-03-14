@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Padmaja</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:black;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* star background */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* glass card */
+
+.card{
+
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(255,105,180,0.6);
+width:320px;
+
+}
+
+/* title */
+
+h1{
+margin-top:0;
+font-size:32px;
+}
+
+#name{
+color:#ff6fa8;
+text-shadow:0 0 15px pink;
+}
+
+/* gift */
+
+#gift{
+
+font-size:70px;
+cursor:pointer;
+transition:0.5s;
+
+}
+
+#gift:hover{
+transform:scale(1.2) rotate(10deg);
+}
+
+/* photo */
+
+#photo{
+
+width:240px;
+border-radius:20px;
+display:none;
+margin-top:20px;
+animation:photoFloat 4s ease-in-out infinite alternate;
+box-shadow:0 0 25px pink;
+
+}
+
+@keyframes photoFloat{
+
+0%{
+transform:translateY(0);
+}
+
+100%{
+transform:translateY(-10px);
+}
+
+}
+
+/* message */
+
+#message{
+
+margin-top:20px;
+font-size:20px;
+display:none;
+
+}
+
+/* hearts */
+
+.heart{
+
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-900px);
+opacity:0;
+}
+
+}
+
+/* fireworks */
+
+.fire{
+
+position:absolute;
+font-size:28px;
+animation:boom 1s forwards;
+
+}
+
+@keyframes boom{
+
+0%{
+transform:scale(0);
+opacity:1;
+}
+
+100%{
+transform:scale(3);
+opacity:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="card">
+
+<h1>🎉 Happy Birthday <span id="name">Padmaja</span></h1>
+
+<div id="gift" onclick="openGift()">🎁</div>
+
+<img id="photo" src="photo.jpg">
+
+<div id="message"></div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+</div>
+
+<script>
+
+/* stars */
+
+for(let i=0;i<150;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"vw";
+
+star.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(star);
+
+}
+
+/* gift click */
+
+function openGift(){
+
+document.getElementById("music").play();
+
+document.getElementById("photo").style.display="block";
+
+let text="Dear Padmaja, I’m wishing you a birthday that’s just as great and gorgeous as you are. May your smile always shine brighter than the stars tonight. 💖";
+
+let i=0;
+
+document.getElementById("message").style.display="block";
+
+let typing=setInterval(function(){
+
+if(i<text.length){
+
+document.getElementById("message").innerHTML+=text.charAt(i);
+
+i++;
+
+}else{
+
+clearInterval(typing);
+
+}
+
+},50);
+
+hearts();
+
+fireworks();
+
+}
+
+/* hearts */
+
+function hearts(){
+
+setInterval(function(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+
+},300);
+
+}
+
+/* fireworks */
+
+function fireworks(){
+
+setInterval(function(){
+
+let fire=document.createElement("div");
+
+fire.className="fire";
+
+fire.innerHTML="✨";
+
+fire.style.left=Math.random()*100+"vw";
+
+fire.style.top=Math.random()*80+"vh";
+
+document.body.appendChild(fire);
+
+setTimeout(()=>{fire.remove();},1000);
+
+},700);
+
+}
+
+</script>
+
+</body>
+</html>
